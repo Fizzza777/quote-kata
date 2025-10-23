@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h1>Quote of the Day</h1>
+    <p style="color: #666; margin-bottom: 40px; font-size: 1.1em;">
+        Discover inspiration, one quote at a time
+    </p>
+    
+    <div style="display: flex; flex-direction: column; gap: 30px; max-width: 500px; margin: 0 auto;">
+        <!-- API Quote Option -->
+        <div style="border: 2px solid #f0f0f0; border-radius: 15px; padding: 30px;">
+            <h2 style="color: #667eea; margin-bottom: 15px; font-size: 1.5em;">Random Quote (API)</h2>
+            <p style="color: #666; margin-bottom: 20px;">Get a random quote from TheQuotesHub API</p>
+            <a href="/quote" class="btn">Get API Quote</a>
+        </div>
+        
+        <!-- File Quote Option -->
+        <div style="border: 2px solid #f0f0f0; border-radius: 15px; padding: 30px;">
+            <h2 style="color: #764ba2; margin-bottom: 15px; font-size: 1.5em;">Quote from File</h2>
+            <p style="color: #666; margin-bottom: 20px;">Get a quote from our curated collection</p>
+            
+            <form action="/quote/file" method="GET" style="display: flex; flex-direction: column; gap: 15px;">
+                <input 
+                    type="text" 
+                    name="q" 
+                    placeholder="Search for a word (optional)" 
+                    style="padding: 12px 20px; border: 2px solid #e0e0e0; border-radius: 25px; font-size: 1em; outline: none; transition: border-color 0.3s;"
+                    onfocus="this.style.borderColor='#764ba2'"
+                    onblur="this.style.borderColor='#e0e0e0'"
+                >
+                <button type="submit" class="btn" style="background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);">
+                    Get File Quote
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

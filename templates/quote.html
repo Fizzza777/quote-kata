@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    {% if success %}
+        <div class="quote-mark">"</div>
+        <p class="quote-text">{{ quote.text }}</p>
+        <p class="quote-author">— {{ quote.author }}</p>
+        
+        {% if quote.tags %}
+        <div class="quote-tags">
+            {% for tag in quote.tags %}
+                <span class="tag">#{{ tag }}</span>
+            {% endfor %}
+        </div>
+        {% endif %}
+        
+        <div style="display: flex; gap: 15px; justify-content: center; margin-top: 30px;">
+            <a href="{{ refresh_url }}" class="btn">Another Quote</a>
+            <a href="/" class="btn" style="background: linear-gradient(135deg, #868CFF 0%, #4318FF 100%);">Back to Home</a>
+        </div>
+    {% else %}
+        <h1>Oops!</h1>
+        <p class="error">{{ error }}</p>
+        <a href="/" class="btn">Go Home</a>
+    {% endif %}
+</div>
+{% endblock %}
